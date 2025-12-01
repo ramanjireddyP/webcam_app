@@ -1,0 +1,53 @@
+<Screen_cam>:
+    GridLayout:
+        cols:1
+        Camera:
+            id:camera
+            resolution:(640,480)
+            size_hint_y:0.8
+            play:False
+        Button:
+            size_hint_y:0.1
+            id:button1
+            text: "start camera"
+            on_press:root.start_cam() if root.ids.camera.play==False else root.stop_cam()
+
+        Button:
+            size_hint_y:0.1
+            id:capture
+            text: "capture image"
+            on_press:root.capture()
+<image_screen>:
+    GridLayout:
+        cols:1
+        Image:
+            size_hint_y:0.7
+            id:img
+        Button:
+            size_hint_y:0.1
+            id:bt1
+            text:"create a sharable link"
+            on_press:root.create()
+        Label:
+            size_hint_y:0.1
+            id:l1
+            text:" hello "
+        GridLayout:
+            size_hint_y:0.1
+            cols:2
+            Button:
+                size_hint_y:0.05
+                text:"copy link"
+                on_press:root.copy()
+            Button:
+                size_hint_y:0.05
+                text:"share link"
+
+<RockWidget>
+    Screen_cam:
+        id : webcam
+        name:"webcam"
+    image_screen:
+        id: img_screen
+        name:"image_screen"
+
